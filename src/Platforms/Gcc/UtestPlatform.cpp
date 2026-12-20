@@ -273,6 +273,7 @@ void* (*PlatformSpecificMemset)(void*, int, size_t) = memset;
  * in GCC's own (macro) implementation of isnan() and isinf().
  */
 #if defined(__GNUC__) && (__GNUC__ >= 5 || (__GNUC__ == 4 && __GNUC_MINOR__ > 8))
+#pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wfloat-conversion"
 #endif
 
@@ -285,6 +286,10 @@ static int IsInfImplementation(double d)
 {
     return isinf(d);
 }
+
+#if defined(__GNUC__) && (__GNUC__ >= 5 || (__GNUC__ == 4 && __GNUC_MINOR__ > 8))
+#pragma GCC diagnostic pop
+#endif
 
 double (*PlatformSpecificFabs)(double) = fabs;
 void (*PlatformSpecificSrand)(unsigned int) = srand;
