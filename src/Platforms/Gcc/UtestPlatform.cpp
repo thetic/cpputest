@@ -269,10 +269,16 @@ void (*PlatformSpecificFree)(void* memory) = free;
 void* (*PlatformSpecificMemCpy)(void*, const void*, size_t) = memcpy;
 void* (*PlatformSpecificMemset)(void*, int, size_t) = memset;
 
-/* GCC 4.9.x introduces -Wfloat-conversion, which causes a warning / error
- * in GCC's own (macro) implementation of isnan() and isinf().
+/* GCC 4.9 introduced -Wfloat-conversion. Through GCC 5 the C library's
+ * isnan() and isinf() macros trigger it for double arguments. GCC 6 and later
+ * ship a libstdc++ <math.h> that undefines the macros, so they are unaffected.
  */
-#if defined(__GNUC__) && (__GNUC__ >= 5 || (__GNUC__ == 4 && __GNUC_MINOR__ > 8))
+#if defined(__GNUC__) && !defined(__clang__) && \
+    ((__GNUC__ == 4 && __GNUC_MINOR__ > 8) || __GNUC__ == 5)
+#define CPPUTEST_ISNAN_ISINF_FLOAT_CONVERSION 1
+#endif
+
+#ifdef CPPUTEST_ISNAN_ISINF_FLOAT_CONVERSION
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wfloat-conversion"
 #endif
@@ -287,7 +293,7 @@ static int IsInfImplementation(double d)
     return isinf(d);
 }
 
-#if defined(__GNUC__) && (__GNUC__ >= 5 || (__GNUC__ == 4 && __GNUC_MINOR__ > 8))
+#ifdef CPPUTEST_ISNAN_ISINF_FLOAT_CONVERSION
 #pragma GCC diagnostic pop
 #endif
 
