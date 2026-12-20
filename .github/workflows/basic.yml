@@ -409,13 +409,13 @@ jobs:
         uses: actions/checkout@main
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >
             git
-            mingw-w64-x86_64-cc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-make
+            mingw-w64-ucrt-x86_64-cc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-make
       - name: Configure
         run: cmake --preset=GNU
       - name: Build
@@ -435,13 +435,13 @@ jobs:
       - uses: actions/checkout@main
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >
             git
-            mingw-w64-x86_64-autotools
-            mingw-w64-x86_64-cc
-            mingw-w64-x86_64-make
+            mingw-w64-ucrt-x86_64-autotools
+            mingw-w64-ucrt-x86_64-cc
+            mingw-w64-ucrt-x86_64-make
       - name: Configure
         run: |
           autoreconf -i .
