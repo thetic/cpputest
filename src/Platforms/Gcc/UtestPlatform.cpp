@@ -227,11 +227,6 @@ static const char* TimeStringImplementation()
 unsigned long (*GetPlatformSpecificTimeInMillis)() = TimeInMillisImplementation;
 const char* (*GetPlatformSpecificTimeString)() = TimeStringImplementation;
 
-/* Wish we could add an attribute to the format for discovering mis-use... but the __attribute__(format) seems to not work on va_list */
-#ifdef __clang__
-#pragma clang diagnostic ignored "-Wformat-nonliteral"
-#endif
-
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wused-but-marked-unused"
 #endif
