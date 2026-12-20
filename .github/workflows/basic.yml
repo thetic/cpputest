@@ -397,7 +397,16 @@ jobs:
         run: ./scripts/dos_build_test.sh
 
   cmake_msys:
-    name: CMake MSYS
+    name: CMake MSYS ${{ matrix.msystem }}
+    strategy:
+      matrix:
+        include:
+          - msystem: UCRT64
+            package_prefix: mingw-w64-ucrt-x86_64
+            preset: GNU
+          - msystem: CLANG64
+            package_prefix: mingw-w64-clang-x86_64
+            preset: Clang
     runs-on: windows-latest
     defaults:
       run:
@@ -409,15 +418,15 @@ jobs:
         uses: actions/checkout@main
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: UCRT64
+          msystem: ${{ matrix.msystem }}
           update: true
           install: >
             git
-            mingw-w64-ucrt-x86_64-cc
-            mingw-w64-ucrt-x86_64-cmake
-            mingw-w64-ucrt-x86_64-make
+            ${{ matrix.package_prefix }}-cc
+            ${{ matrix.package_prefix }}-cmake
+            ${{ matrix.package_prefix }}-make
       - name: Configure
-        run: cmake --preset=GNU
+        run: cmake --preset=${{ matrix.preset }}
       - name: Build
         run: cmake --build cpputest_build -j
       - name: Test
