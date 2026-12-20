@@ -431,7 +431,7 @@ jobs:
     env:
       LDFLAGS: -static
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@main
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
