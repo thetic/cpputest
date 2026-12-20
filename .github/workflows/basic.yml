@@ -263,7 +263,7 @@ jobs:
         if: ${{ matrix.name == 'GCC ARM embedded' }}
 
       - name: Install OpenWatcom
-        uses: open-watcom/setup-watcom@v0
+        uses: open-watcom/setup-watcom@v1
         with:
           version: "2.0"
         if: ${{ matrix.name == 'OpenWatcom DOS' }}
