@@ -321,7 +321,7 @@ jobs:
         if: ${{ matrix.install }}
 
       - name: Coveralls
-        uses: coverallsapp/github-action@master
+        uses: coverallsapp/github-action@v2.3.8
         with:
           path-to-lcov: cpputest_build/coverage.lcov
           github-token: ${{ secrets.GITHUB_TOKEN }}
